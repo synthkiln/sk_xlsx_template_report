@@ -3,7 +3,7 @@ Excel Template Reports
 =========================
 
 Design a report in your own Excel file and let Odoo fill in the data. LGPL-3, Synth Kiln.
-Scheduling and delivery by email or Telegram are in ``xlsx_template_report_pro``.
+Scheduling and delivery by email or Telegram are in ``sk_xlsx_template_report_pro``.
 The store page for Odoo Apps is ``static/description/index.html``.
 
 Layout
@@ -37,5 +37,5 @@ Tests
 
 ::
 
-    odoo -d test -i xlsx_template_report --test-enable --test-tags /xlsx_template_report --stop-after-init
+    odoo -d test -i sk_xlsx_template_report --test-enable --test-tags /sk_xlsx_template_report --stop-after-init
     python -m pytest engine/tests        # the engine alone, without Odoo

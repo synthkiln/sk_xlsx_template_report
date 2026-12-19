@@ -56,9 +56,9 @@
                         </group>
                         <group string="Access" name="access">
                             <field name="owner_id" widget="many2one_avatar_user"
-                                   groups="xlsx_template_report.group_xlsx_report_manager"/>
+                                   groups="sk_xlsx_template_report.group_xlsx_report_manager"/>
                             <field name="owner_id" widget="many2one_avatar_user" readonly="1"
-                                   groups="!xlsx_template_report.group_xlsx_report_manager"/>
+                                   groups="!sk_xlsx_template_report.group_xlsx_report_manager"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company"/>
                             <field name="active" invisible="1"/>
@@ -155,7 +155,7 @@
                         <field name="header_mode"/>
                     </group>
                     <group invisible="source_type != 'sql'"
-                           groups="xlsx_template_report.group_xlsx_report_sql">
+                           groups="sk_xlsx_template_report.group_xlsx_report_sql">
                         <div class="alert alert-warning" role="alert" colspan="2">
                             SQL ignores record rules and multi-company restrictions. Everyone who
                             receives the report sees everything this query returns.

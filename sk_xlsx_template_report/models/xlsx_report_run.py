@@ -5,7 +5,7 @@ from odoo import api, fields, models
 
 from .compat import get_config_int
 
-RETENTION_PARAM = "xlsx_template_report.run_retention_days"
+RETENTION_PARAM = "sk_xlsx_template_report.run_retention_days"
 DEFAULT_RETENTION_DAYS = 90
 
 

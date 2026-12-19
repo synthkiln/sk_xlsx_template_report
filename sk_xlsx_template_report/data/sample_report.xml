@@ -7,7 +7,7 @@
         <field name="owner_id" ref="base.user_admin"/>
         <field name="period_type">this_year</field>
         <field name="timezone">UTC</field>
-        <field name="template" type="base64" file="xlsx_template_report/static/samples/contacts_overview.xlsx"/>
+        <field name="template" type="base64" file="sk_xlsx_template_report/static/samples/contacts_overview.xlsx"/>
         <field name="template_filename">contacts_overview.xlsx</field>
         <field name="filename_pattern">Contacts {date_from} - {date_to}</field>
     </record>

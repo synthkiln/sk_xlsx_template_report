@@ -16,10 +16,10 @@ class XlsxReportCommon(TransactionCase):
         cls.company_a = cls.env.company
         cls.company_b = cls.env["res.company"].create({"name": "Company B"})
         cls.user = new_test_user(
-            cls.env, login="xlsx_user", groups="base.group_user,xlsx_template_report.group_xlsx_report_user",
+            cls.env, login="xlsx_user", groups="base.group_user,sk_xlsx_template_report.group_xlsx_report_user",
             company_id=cls.company_a.id, company_ids=[(6, 0, cls.company_a.ids)])
         cls.sql_admin = new_test_user(
-            cls.env, login="xlsx_sql", groups="base.group_user,xlsx_template_report.group_xlsx_report_sql")
+            cls.env, login="xlsx_sql", groups="base.group_user,sk_xlsx_template_report.group_xlsx_report_sql")
         cls.partner_model = cls.env["ir.model"]._get("res.partner")
         cls.field_name = cls.env["ir.model.fields"]._get("res.partner", "name")
         cls.field_country = cls.env["ir.model.fields"]._get("res.partner", "country_id")
@@ -75,7 +75,7 @@ class TestXlsxReport(XlsxReportCommon):
 
     def test_template_info_as_web_client(self):
         """The web client reads binaries with bin_size=True: the info must still parse the file."""
-        report = self.env.ref("xlsx_template_report.sample_report_contacts")
+        report = self.env.ref("sk_xlsx_template_report.sample_report_contacts")
         info = report.with_context(bin_size=True).template_info
         self.assertIn("contacts", info)
         self.assertNotIn("Invalid", info)
@@ -83,7 +83,7 @@ class TestXlsxReport(XlsxReportCommon):
         self.assertEqual(run.state, "done")
 
     def test_sample_report_renders(self):
-        report = self.env.ref("xlsx_template_report.sample_report_contacts")
+        report = self.env.ref("sk_xlsx_template_report.sample_report_contacts")
         self.assertFalse(any(line.startswith("⚠") for line in (report.template_info or "").splitlines()))
         run = report._execute("manual")
         self.assertEqual(run.state, "done")

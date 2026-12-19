@@ -15,9 +15,9 @@ from .compat import LIST_VIEW, binary_bytes  # noqa: F401 - binary_bytes re-expo
 _logger = logging.getLogger(__name__)
 
 XLSX_MIMETYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-GROUP_USER = "xlsx_template_report.group_xlsx_report_user"
-GROUP_MANAGER = "xlsx_template_report.group_xlsx_report_manager"
-GROUP_SQL = "xlsx_template_report.group_xlsx_report_sql"
+GROUP_USER = "sk_xlsx_template_report.group_xlsx_report_user"
+GROUP_MANAGER = "sk_xlsx_template_report.group_xlsx_report_manager"
+GROUP_SQL = "sk_xlsx_template_report.group_xlsx_report_sql"
 # Context keys set while rendering a file for one recipient (used by the Pro addon).
 RECIPIENT_PARTNER_KEY = "xlsx_recipient_partner_id"
 RECIPIENT_USER_KEY = "xlsx_recipient_user_id"
@@ -237,7 +237,7 @@ class XlsxReport(models.Model):
     def _deliver(self, run, attachment, **kwargs):
         """Hook for delivery add-ons. Returns a list of status lines for the run log.
 
-        The free module only stores the file; ``xlsx_template_report_pro`` sends it.
+        The free module only stores the file; ``sk_xlsx_template_report_pro`` sends it.
         """
         return []
 
